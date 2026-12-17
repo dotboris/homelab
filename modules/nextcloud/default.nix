@@ -67,10 +67,6 @@
         ];
       };
 
-      sops.secrets."nextcloud/admin-password" = {
-        owner = "nextcloud";
-      };
-
       services = {
         nextcloud = {
           enable = true;
@@ -81,7 +77,6 @@
           appstoreEnable = false;
           maxUploadSize = "8G";
           config = {
-            adminpassFile = config.sops.secrets."nextcloud/admin-password".path;
             dbtype = "sqlite";
           };
           secrets = {

@@ -1,14 +1,14 @@
 {self, ...}: {
   perSystem = {pkgs, ...}: {
     packages = let
-      version = "0.5.12";
+      version = "0.5.18";
       src = pkgs.fetchFromGitHub {
         owner = "dotboris";
         repo = "standard-backups";
         rev = "v${version}";
-        sha256 = "sha256-m28NvLI6Hg0shOqRGefXPV7Ds7+jcIl7P4jxxG0LNb4=";
+        sha256 = "sha256-oGzBSXWqnHv2ZkmhhwOEkHksA6dKAqQhTOXL0z3bqSU=";
       };
-      vendorHash = "sha256-PYFwGxtXpQajWO6hdsbgOxFA/HHCqT6HoVn7lYklkA0=";
+      vendorHash = "sha256-/+EiXnLxUweZpLa5rPPgzppulHzQbBhJKqa4XZD9zig=";
       generateBackendManifest = pkgs.writeShellApplication {
         name = "generateBackendManifest";
         text = ''

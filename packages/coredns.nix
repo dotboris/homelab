@@ -5,11 +5,11 @@
         {
           name = "blocklist";
           repo = "github.com/relekang/coredns-blocklist";
-          version = "v1.13.3";
+          version = "v1.13.7";
           position.before = "forward";
         }
       ];
-      vendorHash = "sha256-Q+cyZ1IPxyn90PCJGr+73vlSjuIy6B9pI1HZ4IMRQnc=";
+      vendorHash = "sha256-aNXVa0rt4S8TCwJxs2i5KorNIlmYkJ23xuk37EmSrHw=";
     };
   };
 }

@@ -2,10 +2,10 @@
   description = "Home Lab / Home Server";
 
   inputs = {
-    nixpkgs.url = "github:NixOs/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOs/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOs/nixpkgs/nixos-unstable";
     copyparty = {
-      url = "github:9001/copyparty/v1.20.26";
+      url = "github:9001/copyparty/v1.20.29";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     flake-parts.url = "github:hercules-ci/flake-parts";
