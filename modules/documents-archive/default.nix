@@ -46,7 +46,12 @@
         };
       };
 
+      services.gen-secrets.secrets.paperless-secret-key = {
+        requiredBy = ["paperless-envfile.service"];
+        before = ["paperless-envfile.service"];
+      };
       systemd.services.paperless-envfile = let
+        inherit (config.services.gen-secrets.secrets) paperless-secret-key;
         deps = [
           "paperless-consumer.service"
           "paperless-scheduler.service"
@@ -60,6 +65,9 @@
         serviceConfig = {
           Type = "oneshot";
           User = paperlessCfg.user;
+          LoadCredential = [
+            "paperless-secret-key:${paperless-secret-key.path}"
+          ];
         };
         path = [pkgs.jq];
         environment = {
@@ -103,7 +111,10 @@
                 }
               }'
           )"
-          echo "PAPERLESS_SOCIALACCOUNT_PROVIDERS='$res'" > "$dataDir/generated.env";
+          (
+            echo "PAPERLESS_SOCIALACCOUNT_PROVIDERS='$res'"
+            echo "PAPERLESS_SECRET_KEY='$(cat "$CREDENTIALS_DIRECTORY/paperless-secret-key")'"
+          ) > "$dataDir/generated.env";
         '';
       };
 
