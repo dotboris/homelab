@@ -27,6 +27,7 @@
         environmentFile = "${paperlessCfg.dataDir}/generated.env";
         settings = {
           PAPERLESS_URL = "https://${vhost.fqdn}";
+          PAPERLESS_AI_ENABLED = false;
           PAPERLESS_APPS = "allauth.socialaccount.providers.openid_connect";
           PAPERLESS_OCR_USER_ARGS = {
             # Some documents (like AWS bills) get digitally signed. That's pretty
