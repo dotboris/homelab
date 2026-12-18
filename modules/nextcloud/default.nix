@@ -9,7 +9,7 @@
     cfg = config.homelab.nextcloud;
     oidcClient = config.homelab.auth.oidcClients.nextcloud;
     vhost = config.homelab.reverseProxy.vhosts.cloud;
-    nextcloud = pkgs.nextcloud34;
+    nextcloud = pkgs.nextcloud35;
   in {
     options.homelab.nextcloud = {
       enable = mkEnableOption "NextCloud";
