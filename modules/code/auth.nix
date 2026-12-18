@@ -10,6 +10,16 @@
     config = lib.mkIf cfg.enable {
       homelab.auth.groups = ["code"];
       services.authelia.instances.main.settings.access_control.rules = [
+        # Bypass auth since we rely on the intrinsic forgejo auth layer
+        {
+          domain = vhost.fqdn;
+          policy = "bypass";
+          resources = [
+            "^/api/" # API has its own auth
+            "^/.*\\.git/info/lfs/" # LFS works through HTTP usings its own auth
+          ];
+        }
+        # Everything else gets proxy auth
         {
           domain = vhost.fqdn;
           policy = "one_factor";
